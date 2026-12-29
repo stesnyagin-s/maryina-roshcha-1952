@@ -7,8 +7,8 @@
   <meta name="description" content="Пешком по старой Марьиной Роще. 5-й, 6-й и 7-й проезды в начале 1950-х. Карта, старые фотографии и сравнение с реконструкцией.">
   <title>Марьина Роща · Москва, 1952</title>
   <link rel="icon" href="./house.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-DU13M_P5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CHVQbq_t.css">
+  <script type="module" crossorigin src="./assets/index-Bsx6DeRY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BbBMZS59.css">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -117,10 +117,11 @@
   <dialog id="atlas" aria-labelledby="map-title">
     <div class="panel-head">
       <div><p class="eyebrow">Марьина Роща · 1952</p><h2 id="map-title">Карта района</h2></div>
-      <button id="open-stories" aria-controls="stories" aria-expanded="false" aria-keyshortcuts="I" title="Истории мест (I)"><svg aria-hidden="true"><use href="#book"/></svg><span>Истории</span><kbd>I</kbd></button>
       <button id="story-more" aria-controls="scheme story-index" aria-expanded="false" aria-keyshortcuts="E" hidden><span></span><kbd>E</kbd></button>
-      <button id="open-album" aria-label="Фотоархив" aria-haspopup="dialog" aria-keyshortcuts="P"><svg aria-hidden="true"><use href="#camera"/></svg><span>Фотоархив</span><kbd>P</kbd></button>
-      <button id="buildings" aria-controls="inventory" aria-expanded="false"><span>Дома</span><kbd>B</kbd></button>
+      <button id="open-map" aria-controls="places landmarks" aria-pressed="true" aria-keyshortcuts="M" title="Карта района (M)"><svg aria-hidden="true"><use href="#map"/></svg><span>Карта</span><kbd>M</kbd></button>
+      <button id="open-stories" aria-controls="stories" aria-pressed="false" aria-keyshortcuts="I" title="Истории мест (I)"><svg aria-hidden="true"><use href="#book"/></svg><span>Истории</span><kbd>I</kbd></button>
+      <button id="open-album" hidden aria-label="Фотоархив" aria-haspopup="dialog" aria-keyshortcuts="P"><svg aria-hidden="true"><use href="#camera"/></svg><span>Фотоархив</span><kbd>P</kbd></button>
+      <button id="buildings" hidden aria-controls="inventory" aria-expanded="false"><span>Дома</span><kbd>B</kbd></button>
       <button class="round dismiss" aria-label="Закрыть карту"><svg><use href="#close"/></svg></button>
     </div>
     <div class="atlas-body">
@@ -132,13 +133,14 @@
         </div>
         <div class="legend"><span><i class="here"></i>Вы здесь</span><span><i class="shot"></i>Архивное фото</span><span><i class="place"></i>На старых планах</span></div>
         <div id="landmarks" role="group" aria-label="Места на старых планах"></div>
-        <div id="story-index" role="group" aria-label="Истории на карте" hidden></div>
       </div>
       <div id="places" role="group" aria-label="Места с фотографиями"></div>
-      <section id="stories" aria-label="Истории мест" tabindex="-1" hidden>
+      <div id="story-index" role="group" aria-label="Истории на карте" hidden></div>
+      <dialog id="stories" aria-label="Чтение истории" hidden>
+        <button class="round dismiss" aria-label="Закрыть рассказ"><svg><use href="#close"/></svg></button>
         <div id="story-status" role="status">Загружаем истории…</div>
         <iframe id="history-frame" title="Рассказы и источники" hidden></iframe>
-      </section>
+      </dialog>
       <section id="inventory" hidden>
         <div class="pager">
           <button data-step="-1" aria-label="Предыдущее здание">←</button>
@@ -200,7 +202,7 @@
       <div><dt>Скрыть подсказки и кнопки</dt><dd><kbd>H</kbd></dd></div>
     </dl>
     <p>В «Историях» сначала видна подборка главных мест. Кнопка «Показать ещё» открывает остальные. Выберите точку или найдите адрес, событие или фамилию. Старые планы и источники есть в самих рассказах. Из карточки можно перейти к месту или сравнению с фото. «Вернуться» перенесёт вас обратно.</p>
-    <p class="desktop-help">Клавиша <kbd>I</kbd> открывает карту с рассказами. Листайте их стрелками <kbd>←</kbd> <kbd>→</kbd>. Нажмите <kbd>Enter</kbd>, чтобы перейти к месту, или <kbd>/</kbd> для поиска. <kbd>Esc</kbd> закрывает поиск, увеличенный снимок или карту.</p>
+    <p class="desktop-help">Клавиша <kbd>I</kbd> открывает карту с рассказами. Листайте их стрелками <kbd>←</kbd> <kbd>→</kbd>. Нажмите <kbd>Enter</kbd>, чтобы открыть рассказ или перейти к месту из рассказа. <kbd>Esc</kbd> закрывает увеличенный снимок, рассказ или карту.</p>
     <p>Звук включается при первом движении или по кнопке с динамиком. На карте и в фотоархиве прогулка ставится на паузу. Звуки дворов, железной дороги и дым из труб воссозданы по воображению.</p>
     <p class="desktop-help">Клавиши <kbd>1</kbd>, <kbd>9</kbd> и <kbd>Shift + 6</kbd> ведут к дому № 41, на 2-ю улицу и на 6-й проезд. <kbd>Shift + 5</kbd> ведёт к снимку 5-го проезда, <kbd>Shift + 8</kbd> — к домам на Шереметьевской. На 2-й улице <kbd>F</kbd> поднимет камеру над крышами. На трекпаде зажмите и ведите, чтобы повернуться. В сравнении двигайте границу стрелками. <kbd>Esc</kbd> вернёт к прогулке.</p>
     <p>На путепроводе нажмите <kbd>F</kbd> для сравнения. Стрелки влево и вправо меняют снимок, вверх и вниз двигают границу. <kbd>Z</kbd> приближает детали, <kbd>P</kbd> открывает подписи к снимкам, <kbd>Esc</kbd> вернёт на мост.</p>
