@@ -1,0 +1,375 @@
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2016-2024 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright © 2010 ParaType Ltd. All rights reserved. PT_Serif-Web-Italic.ttf: Copyright © 2010 ParaType Ltd. All rights reserved. PT_Serif-Web-Bold.ttf: Copyright © 2010 ParaType Ltd. All rights reserved. PT_Serif-Web-BoldItalic.ttf: Copyright © 2010 ParaType Ltd. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Звуки прогулки · Sound, художественная реконструкция.
+
+MeshoptDecoder 0.22 © 2016-2024 Arseny Kapoulkine. MIT.
+
+PBR textures and sky · Poly Haven (CC0) · https://polyhaven.com/
+
+Brick Chimney · Grab3D (CC0) · https://grab3d.com/models/buildings/chimney/
+
+Rusty Iron · Poly Haven (CC0) · https://polyhaven.com/a/rusty_iron
+
+Tree Small 02 · Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/tree_small_02
+
+Tree End 004 · ambientCG (CC0) · https://ambientcg.com/view?id=TreeEnd004
+
+Red Brick · Rob Tuytel / Poly Haven (CC0) · https://polyhaven.com/a/red_brick
+
+Cobblestone Floor 13 · Poly Haven (CC0) · https://polyhaven.com/a/cobblestone_floor_13
+
+Rock Ground · Rob Tuytel / Poly Haven (CC0) · https://polyhaven.com/a/rock_ground
+
+Gravel · Dimitrios Savva / Poly Haven (CC0) · https://polyhaven.com/a/gravel
+
+Cotton Jersey · colormass, Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/cotton_jersey
+
+nettle_plant · Rob Tuytel, Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/nettle_plant
+
+dandelion_01 · Rob Tuytel, Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/dandelion_01
+
+celandine_01 · Rob Tuytel, Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/celandine_01
+
+weed_plant_02 · Rob Tuytel, Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/weed_plant_02
+
+grass_medium_01 · Rob Tuytel, Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/grass_medium_01
+
+grass_medium_02 · Rico Cilliers / Poly Haven (CC0) · https://polyhaven.com/a/grass_medium_02
+
+painted_wooden_stool · Kirill Sannikov / Poly Haven (CC0) · https://polyhaven.com/a/painted_wooden_stool
+
+watering_can_metal_01 · Charles Nderitu / Poly Haven (CC0) · https://polyhaven.com/a/watering_can_metal_01
+
+wicker_basket_01 · Kuutti Siitonen / Poly Haven (CC0) · https://polyhaven.com/a/wicker_basket_01
+
+rusted_spade_01 · Blemonade / Poly Haven (CC0) · https://polyhaven.com/a/rusted_spade_01
+
+wooden_axe_02 · Ulan Cabanilla / Poly Haven (CC0) · https://polyhaven.com/a/wooden_axe_02
+
+wooden_bucket_01 · James Ray Cock / Poly Haven (CC0) · https://polyhaven.com/a/wooden_bucket_01
+
+wooden_barrels_01 · James Ray Cock / Poly Haven (CC0) · https://polyhaven.com/a/wooden_barrels_01
+
+wooden_ladder_02 · JN_3DPRINTINGNERD / Poly Haven (CC0) · https://polyhaven.com/a/wooden_ladder_02
+
+wooden_broom · Balen / Poly Haven (CC0) · https://polyhaven.com/a/wooden_broom
+
+painted_wooden_chair_01 · Kuutti Siitonen / Poly Haven (CC0) · https://polyhaven.com/a/painted_wooden_chair_01
+
+metal_jug · Anzor Lezhava / Poly Haven (CC0) · https://polyhaven.com/a/metal_jug
+
+handsaw_wood · Konrad Szałankiewicz / Poly Haven (CC0) · https://polyhaven.com/a/handsaw_wood
+
+wooden_hammer_01 · James Ray Cock / Poly Haven (CC0) · https://polyhaven.com/a/wooden_hammer_01
+
+pot_enamel_01 · Kuutti Siitonen / Poly Haven (CC0) · https://polyhaven.com/a/pot_enamel_01
+
+hand_plane_no4 · Satyaki Mandal / Poly Haven (CC0) · https://polyhaven.com/a/hand_plane_no4
+
+wooden_bowl_01 · Oliver Harries / Poly Haven (CC0) · https://polyhaven.com/a/wooden_bowl_01
+
+Photo · 1910–1913 · uploaded by ArchitectorS · https://pastvu.com/p/37148
+
+Photo · 1910–1913 · uploaded by ArchitectorS · https://pastvu.com/p/37149
+
+Photo · 1925–1935 · uploaded by Pirogov · https://pastvu.com/p/1218981
+
+Photo · 1952–1953 · uploaded by kukuruza · https://pastvu.com/p/2708817
+
+Photo · 1957 · uploaded by zal1107 · https://pastvu.com/p/922648
+
+Photo · 1967 · uploaded by Guaglione · https://pastvu.com/p/85472
+
+Photo · 1967 · uploaded by Guaglione · https://pastvu.com/p/85505
+
+Photo · 1970–1975 · uploaded by cynocmam · https://pastvu.com/p/1299789
+
+Photo · 1895–1917 · uploaded by seakonst · https://pastvu.com/p/79666
+
+Photo · 1913 · uploaded by DEMOnik · https://pastvu.com/p/27565
+
+Photo · 1913 · uploaded by ArchitectorS · https://pastvu.com/p/37230
+
+Photo · 1913–1914 · uploaded by kukuruza · https://pastvu.com/p/90496
+
+Photo · 1950 · uploaded by tatik · https://pastvu.com/p/39617
+
+Photo · 1950 · uploaded by bormih · https://pastvu.com/p/63103
+
+Photo · 1950–1953 · uploaded by kukuruza · https://pastvu.com/p/1438032
+
+Photo · 1950–1955 · uploaded by aznazn · https://pastvu.com/p/98180
+
+Photo · 1950–1955 · uploaded by aznazn · https://pastvu.com/p/98179
+
+Photo · 1951–1953 · uploaded by aborigen · https://pastvu.com/p/10416
+
+Photo · 1952 · uploaded by Robokop · https://pastvu.com/p/2256412
+
+Photo · 1955 · uploaded by Pirogov · https://pastvu.com/p/505372
+
+Photo · 1955 · uploaded by tatik · https://pastvu.com/p/35628
+
+Photo · 1955–1957 · uploaded by bassmen · https://pastvu.com/p/1779
+
+Photo · 1955–1959 · uploaded by aborigen · https://pastvu.com/p/72618
+
+Photo · 1956 · uploaded by str1ker · https://pastvu.com/p/987078
+
+Photo · 1956 · uploaded by tatik · https://pastvu.com/p/34185
+
+Photo · 1956 · uploaded by str1ker · https://pastvu.com/p/1226550
+
+Photo · 1956–1957 · uploaded by rubleff · https://pastvu.com/p/1457091
+
+Photo · 1957 · uploaded by vaisa1 · https://pastvu.com/p/89644
+
+Photo · 1958 · uploaded by mpiskunova · https://pastvu.com/p/563504
+
+Photo · 1967 · uploaded by Guaglione · https://pastvu.com/p/101746
+
+Photo · 1967 · uploaded by str1ker · https://pastvu.com/p/2458577
+
+Photo · 1967 · uploaded by str1ker · https://pastvu.com/p/2458556
+
+Photo · 1967 · uploaded by str1ker · https://pastvu.com/p/2458592
+
+Photo · 1977 · uploaded by kukuruza · https://pastvu.com/p/2006025
+
+Photo · 1977–1978 · uploaded by kukuruza · https://pastvu.com/p/89187
+
+Photo · 1978 · uploaded by Robokop · https://pastvu.com/p/2098026

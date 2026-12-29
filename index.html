@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#26271f">
+  <meta name="description" content="Пешком по старой Марьиной Роще. 5-й, 6-й и 7-й проезды в начале 1950-х. Карта, старые фотографии и сравнение с реконструкцией.">
+  <title>Марьина Роща · Москва, 1952</title>
+  <link rel="icon" href="./house.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-Cw0w8L7T.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DkCNfFXM.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="tone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/></symbol>
+    <symbol id="historic" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><path d="M7.5 7.5c0-5.6 9-5.8 9-.4 0 3.9-4.5 3.3-4.5 7.2M12 19.5v.3" stroke-width="2.4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m8.7 11 4.5-4.6a5 5 0 1 1 7.1 7.1l-2.1 2.1M15.3 13l-4.5 4.6a5 5 0 1 1-7.1-7.1l2.1-2.1M8.7 15.3l6.6-6.6"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 7h4l2-3h5l2 3h4a1.5 1.5 0 0 1 1.5 1.5V19H2V8.5A1.5 1.5 0 0 1 3.5 7Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="slide" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6M10 7v6m-3-3h6"/></symbol>
+    <symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 21 4-5 3-8-5 2-2 4M12 8l3 5 4 1M10 14l5 3 1 5"/></symbol>
+  </svg>
+
+  <main id="world">
+    <div id="frame">
+      <canvas id="land" aria-label="Трёхмерная прогулка по Марьиной Роще" tabindex="-1"></canvas>
+      <div id="plate" hidden>
+        <div id="reference">
+          <img id="original" alt="Дом № 41 в 1952–1953 годах. Два этажа, три окна в ряд, справа за водостоком виден двор с бельём." draggable="false">
+          <img id="older" alt="Снимок экрана с тем же ракурсом из Godot" draggable="false" hidden>
+        </div>
+        <div id="credit"><img alt="PastVu, загрузил kukuruza" draggable="false"></div>
+        <div id="ruler"><span><svg><use href="#slide"/></svg></span></div>
+        <input type="range" id="split" min="0" max="100" step="1" value="50" aria-label="Доля архивного снимка слева">
+        <div id="source-state" hidden>
+          <span id="source-message" role="status"></span>
+          <button id="retry-source" class="pill" hidden>Повторить</button>
+        </div>
+      </div>
+    </div>
+    <section id="walk-ui" aria-label="Прогулка" hidden>
+      <header class="hud top">
+        <div class="brand">
+          <img src="./house.svg" alt="">
+          <div><h1>Марьина Роща</h1><p>Москва <i></i> 1952</p></div>
+        </div>
+        <nav>
+          <button id="show-map" class="pill" aria-haspopup="dialog" title="Карта прогулки (M)"><svg><use href="#map"/></svg>Карта<kbd>M</kbd></button>
+          <button id="show-stories" class="pill" aria-haspopup="dialog" aria-keyshortcuts="I" title="Истории на карте района (I)"><svg><use href="#book"/></svg>Истории<kbd>I</kbd></button>
+          <button class="round" id="sound" title="Звук прогулки (V)" aria-label="Звук прогулки" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+          <button class="round tone" title="Чёрно-белый режим (C)" aria-label="Чёрно-белый режим" aria-pressed="false"><svg><use href="#tone"/></svg></button>
+          <button class="round" id="show-help" title="Управление и источники (?)" aria-label="Управление и источники" aria-haspopup="dialog"><svg><use href="#help"/></svg></button>
+        </nav>
+      </header>
+      <button class="pill" id="back-to-walk" aria-keyshortcuts="R" hidden>
+        <svg><use href="#arrow"/></svg>Вернуться <kbd>R</kbd>
+      </button>
+      <p id="walk-edge" role="status" hidden>Край прогулки · Развернитесь или выберите место на карте</p>
+      <footer class="hud bottom">
+        <div id="where">
+          <p class="eyebrow"><svg><use href="#pin"/></svg><span id="street-name">7-й проезд</span></p>
+          <h2 id="address">Дом № 41</h2>
+          <p id="description">На углу 3-й улицы</p>
+        </div>
+        <div class="hints">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Идти</span>
+          <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>Осмотреться</span>
+        </div>
+        <button id="to-photo">
+          <img id="print" alt="" draggable="false" hidden><span id="print-detail" hidden></span>
+          <span><small id="date"></small><strong id="photo-label">Сравнить с фото</strong></span>
+          <kbd>F</kbd>
+        </button>
+      </footer>
+      <div id="stick" aria-hidden="true"><span id="knob"><svg><use href="#walk"/></svg></span></div>
+      <div id="touch-hint">Ведите пальцем, чтобы осмотреться</div>
+    </section>
+    <section id="comparison" aria-label="Сравнение с архивом" hidden>
+      <header class="hud top">
+        <button class="pill" id="return"><svg><use href="#arrow"/></svg><span>К прогулке</span><kbd>Esc</kbd></button>
+        <div class="pair-title"><h2 id="pair-title">Дом № 41</h2><p id="pair-text">Вид с 7-го проезда</p></div>
+        <nav>
+          <label class="lens pill" title="Приблизить детали (Z)">
+            <svg><use href="#loupe"/></svg><span id="section-name">Весь кадр</span>
+            <select id="section" aria-label="Приблизить деталь кадра"></select>
+          </label>
+          <button class="round tone" title="Чёрно-белый режим (C)" aria-pressed="false" aria-label="Чёрно-белый режим"><svg><use href="#tone"/></svg></button>
+          <button class="round share" title="Скопировать ссылку на сравнение" aria-label="Скопировать ссылку на сравнение"><svg><use href="#link"/></svg></button>
+        </nav>
+      </header>
+      <footer>
+        <div class="compare-actions">
+          <div id="bridge-pager" hidden role="group" aria-label="Виды путепровода">
+            <button id="bridge-prev" aria-label="Предыдущий вид" aria-keyshortcuts="ArrowLeft"><svg><use href="#arrow"/></svg></button>
+            <button id="bridge-info" title="Снимки и источники (P)" aria-keyshortcuts="P"><svg><use href="#camera"/></svg><span id="bridge-count" aria-live="polite"></span></button>
+            <button id="bridge-next" aria-label="Следующий вид" aria-keyshortcuts="ArrowRight"><svg><use href="#arrow"/></svg></button>
+          </div>
+          <div class="modes" aria-label="Как сравнивать" role="group">
+            <button id="old-photo">Фото</button>
+            <button id="both">Сравнить</button>
+            <button id="model">Модель</button>
+          </div>
+        </div>
+        <p class="source"><a id="pastvu" target="_blank" rel="noopener">PastVu</a><span id="engine-separator" class="separator">·</span><button id="engine">Сверить с Godot</button></p>
+      </footer>
+    </section>
+    <p id="notice" role="status" hidden></p>
+  </main>
+
+  <dialog id="atlas" aria-labelledby="map-title">
+    <div class="panel-head">
+      <div><p class="eyebrow">Марьина Роща · 1952</p><h2 id="map-title">Карта района</h2></div>
+      <button id="open-stories" aria-controls="stories" aria-expanded="false" aria-keyshortcuts="I" title="Истории мест (I)"><svg aria-hidden="true"><use href="#book"/></svg><span>Истории</span><kbd>I</kbd></button>
+      <button id="story-more" aria-controls="scheme story-index" aria-expanded="false" aria-keyshortcuts="E" hidden><span></span><kbd>E</kbd></button>
+      <button id="open-album" aria-label="Фотоархив" aria-haspopup="dialog" aria-keyshortcuts="P"><svg aria-hidden="true"><use href="#camera"/></svg><span>Фотоархив</span><kbd>P</kbd></button>
+      <button id="buildings" aria-controls="inventory" aria-expanded="false"><span>Дома</span><kbd>B</kbd></button>
+      <button class="round dismiss" aria-label="Закрыть карту"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="atlas-body">
+      <div class="plan">
+        <div id="scheme"></div>
+        <div id="modern" hidden>
+          <label><input type="checkbox" aria-keyshortcuts="N">Дом № 22 сегодня · примерный контур <kbd>N</kbd></label>
+          <a target="_blank" rel="noopener">© OpenStreetMap</a>
+        </div>
+        <div class="legend"><span><i class="here"></i>Вы здесь</span><span><i class="shot"></i>Архивное фото</span><span><i class="place"></i>На старых планах</span></div>
+        <div id="landmarks" role="group" aria-label="Места на старых планах"></div>
+        <div id="story-index" role="group" aria-label="Истории на карте" hidden></div>
+      </div>
+      <div id="places" role="group" aria-label="Места с фотографиями"></div>
+      <section id="stories" aria-label="Истории мест" tabindex="-1" hidden>
+        <div id="story-status" role="status">Загружаем истории…</div>
+        <iframe id="history-frame" title="Рассказы и источники" hidden></iframe>
+      </section>
+      <section id="inventory" hidden>
+        <div class="pager">
+          <button data-step="-1" aria-label="Предыдущее здание">←</button>
+          <span id="card-number"></span>
+          <button data-step="1" aria-label="Следующее здание">→</button>
+        </div>
+        <div id="building-card" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer class="atlas-foot">
+      <span>↑ ↓ выбрать место · Enter перейти · F фото на месте</span>
+      <button class="share"><svg><use href="#link"/></svg>Скопировать ссылку на мой ракурс</button>
+    </footer>
+  </dialog>
+  <dialog id="album" aria-labelledby="album-heading">
+    <div class="panel-head">
+      <div><p class="eyebrow">Марьина Роща · PastVu</p><h2 id="album-heading">Фотоархив</h2></div>
+      <div class="album-turn">
+        <button class="round" id="album-prev" aria-label="Предыдущий снимок">←</button>
+        <span id="album-count"></span>
+        <button class="round" id="album-next" aria-label="Следующий снимок">→</button>
+      </div>
+      <button class="round dismiss" aria-label="Закрыть фотоархив"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="album-body">
+      <div class="album-print"><img id="album-image" alt=""></div>
+      <div class="album-detail" aria-live="polite">
+        <p id="album-date" class="eyebrow"></p>
+        <h3 id="album-title"></h3>
+        <p id="album-note"></p>
+        <div id="album-detail" hidden></div>
+        <button id="album-compare"><svg aria-hidden="true"><use href="#camera"/></svg>Сравнить в игре</button>
+        <p id="album-credit"></p>
+        <a id="album-source" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div id="album-strip" role="group" aria-label="Снимки"></div>
+  </dialog>
+  <dialog id="help-panel" aria-labelledby="help-title">
+    <div class="panel-head">
+      <div><p class="eyebrow">Марьина Роща · 1952</p><h2 id="help-title">Как гулять</h2></div>
+      <button class="round dismiss" aria-label="Закрыть справку"><svg><use href="#close"/></svg></button>
+    </div>
+    <p class="mobile-help">Передвигайте круг слева, чтобы идти. Проведите пальцем по улице, чтобы осмотреться. Выберите на карте значок фотографии или место, отмеченное на старом плане. В сравнении нажмите на лупу, чтобы приблизить детали.</p>
+    <dl>
+      <div><dt>Ходьба и быстрый шаг</dt><dd><kbd>W A S D</kbd><kbd>Shift</kbd></dd></div>
+      <div><dt>Осмотреться</dt><dd><kbd>← ↑ ↓ →</kbd></dd></div>
+      <div><dt>Карта и переход к месту</dt><dd><kbd>M</kbd><kbd>1 – 9</kbd></dd></div>
+      <div><dt>Истории на карте · листать рассказы</dt><dd><kbd>I</kbd><kbd>← →</kbd></dd></div>
+      <div><dt>Все истории или только главное</dt><dd><kbd>E</kbd></dd></div>
+      <div><dt>Дальше и назад по маршруту</dt><dd><kbd>0</kbd><kbd>Shift + 0</kbd></dd></div>
+      <div><dt>Фотоархив · листать стрелками</dt><dd><kbd>P</kbd></dd></div>
+      <div><dt>К ближайшему фото</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Вернуться на место до перехода</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Сменить фото и модель</dt><dd><kbd>Пробел</kbd></dd></div>
+      <div><dt>Приблизить детали кадра</dt><dd><kbd>Z</kbd></dd></div>
+      <div><dt>Включить или выключить звук</dt><dd><kbd>V</kbd></dd></div>
+      <div><dt>Чёрно-белый режим</dt><dd><kbd>C</kbd></dd></div>
+      <div><dt>Скрыть подсказки и кнопки</dt><dd><kbd>H</kbd></dd></div>
+    </dl>
+    <p>В «Историях» сначала видна подборка главных мест. Кнопка «Показать ещё» открывает остальные. Выберите точку или найдите адрес, событие или фамилию. Старые планы и источники есть в самих рассказах. Из карточки можно перейти к месту или сравнению с фото. «Вернуться» перенесёт вас обратно.</p>
+    <p class="desktop-help">Клавиша <kbd>I</kbd> открывает карту с рассказами. Листайте их стрелками <kbd>←</kbd> <kbd>→</kbd>. Нажмите <kbd>Enter</kbd>, чтобы перейти к месту, или <kbd>/</kbd> для поиска. <kbd>Esc</kbd> закрывает поиск, увеличенный снимок или карту.</p>
+    <p>Звук включается при первом движении или по кнопке с динамиком. На карте и в фотоархиве прогулка ставится на паузу. Звуки дворов, железной дороги и дым из труб воссозданы по воображению.</p>
+    <p class="desktop-help">Клавиши <kbd>1</kbd>, <kbd>9</kbd> и <kbd>Shift + 6</kbd> ведут к дому № 41, на 2-ю улицу и на 6-й проезд. <kbd>Shift + 5</kbd> ведёт к снимку 5-го проезда, <kbd>Shift + 8</kbd> — к домам на Шереметьевской. На 2-й улице <kbd>F</kbd> поднимет камеру над крышами. На трекпаде зажмите и ведите, чтобы повернуться. В сравнении двигайте границу стрелками. <kbd>Esc</kbd> вернёт к прогулке.</p>
+    <p>На путепроводе нажмите <kbd>F</kbd> для сравнения. Стрелки влево и вправо меняют снимок, вверх и вниз двигают границу. <kbd>Z</kbd> приближает детали, <kbd>P</kbd> открывает подписи к снимкам, <kbd>Esc</kbd> вернёт на мост.</p>
+    <p>На карте выберите место стрелками и нажмите <kbd>Enter</kbd>. Значки фотоаппарата ведут к снимкам, зелёные значки — к местам со старых планов. Откройте «Дома» клавишей <kbd>B</kbd>. Стрелки вверх и вниз листают карточки. К каждой привязаны доступные источники. Подробный план собран из листов 1937–1949 годов, поэтому его подписи могли устареть к 1952 году.</p>
+    <h3>По каким материалам</h3>
+    <p>Фасад дома № 41, линия крыш за бельём и ракурс восстановлены по <a id="ref-photo" target="_blank" rel="noopener">снимку 1952–1953 годов</a>. Загрузил <span id="contributor"></span>. Расположение домов на участке взято с <a id="ref-plan" target="_blank" rel="noopener">плана 1952 года</a>.</p>
+    <p>Вид сверху у 2-й улицы повторяет <a href="https://pastvu.com/p/1218981" target="_blank" rel="noopener">снимок 1925–1935 годов</a> (Pirogov). По нему восстановлены два сруба, кровля и палисадник. Сохранность фасадов к 1952 году неизвестна. Границы и сараи уточнены по <a href="https://retromap.ru/0619371_z20_55.800104,37.6184" target="_blank" rel="noopener">плану 1937–1949 годов</a>.</p>
+    <p>По обе стороны Шереметьевской можно войти во дворы. На углу 6-го проезда показан возможный вид <a href="https://pastvu.com/p/37148" target="_blank" rel="noopener">дома Лемана</a>, у 5-го — скошенный вход по образцу <a href="https://pastvu.com/p/37149" target="_blank" rel="noopener">дома Кузнецовых</a>. Обе фотографии относятся к 1910–1913 годам. Сохранность лавок в 1952 году неизвестна.</p>
+    <p>Дома на Шереметьевской показаны по <a href="https://pastvu.com/p/1299789" target="_blank" rel="noopener">цветному снимку В. И. Крыловой 1970–1975 годов</a> (cynocmam). Два этажа, смешанные стены и номера 28 и 26 читаются на <a href="https://retromap.ru/0619371_z18_55.79918,37.61752" target="_blank" rel="noopener">подробном плане</a>. Отождествление с домами на фотографии и вид фасадов в 1952 году предположительны.</p>
+    <p>5-й проезд у 3-й улицы показан по <a href="https://pastvu.com/p/85505" target="_blank" rel="noopener">фотографии А. Зилова 1967 года</a> (Guaglione). В игре лето. На снимке оттепель. По фото восстановлены карниз, перепад этажности и обшивка сруба. У яслей назначение и два этажа читаются на раннем плане. Состояние здания и сада к 1952 году неизвестно.</p>
+    <p>В фотоархиве на карте собраны и снимки окрестностей. У остановки «Двор у яслей» можно открыть <a href="https://pastvu.com/p/922648" target="_blank" rel="noopener">фото двора 6-го проезда 1957 года</a> (zal1107). Место съёмки предположительное. Ракурс подобран по направлению на юго-запад, двум рядам окон и просвету между домами.</p>
+    <p>6-й проезд от 3-й улицы показан по <a href="https://pastvu.com/p/85472" target="_blank" rel="noopener">снимку А. Зилова в марте 1967 года</a> (загрузил Guaglione). На фото видны кирпичный низ сруба, двухэтажный дом с козырьком и подвесной фонарь. В игре лето 1952 года. Какие детали изменились за 15 лет, точно неизвестно. Во дворе использован <a href="https://pastvu.com/p/922648" target="_blank" rel="noopener">снимок сараев 1957 года</a> по аналогии.</p>
+    <p>На карте откройте «Дома» и включите контур дома № 22, чтобы сопоставить старые дворы с <a href="https://www.openstreetmap.org/way/676327505" target="_blank" rel="noopener">нынешним домом</a>. Совмещение приблизительное. Контур взят из <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors, ODbL</a>. На западной стороне у четырёх домов видна отметка «2Ж». У домов без цифры этажность предположительная.</p>
+    <p>Высоты, цвета, устройство дворов, облик соседних домов и моста предположительны. Для деталей использованы снимки <a href="https://pastvu.com/p/39617" target="_blank" rel="noopener">завалинки на 3-м проезде</a>, <a href="https://pastvu.com/p/1457091" target="_blank" rel="noopener">двора в 6-м проезде</a> и <a href="https://pastvu.com/p/72618" target="_blank" rel="noopener">сараев на Старомарьинском шоссе</a>.</p>
+    <p>Форма колонки взята со <a href="https://pastvu.com/p/35628" target="_blank" rel="noopener">снимка на 2-й улице у 3-го проезда</a>, вид таблички с названием улицы показан по <a href="https://pastvu.com/p/987078" target="_blank" rel="noopener">кадру с 13-го проезда</a>. Их расположение здесь и участки деревянного настила предположительны.</p>
+    <p>Дома за путями показаны условно. Формы крыш и оград взяты с двух видов 8-го проезда 1967 года, снятых <a href="https://pastvu.com/p/101746" target="_blank" rel="noopener">А. Зиловым</a> и <a href="https://pastvu.com/p/2458577" target="_blank" rel="noopener">Д. И. Кантором</a>.</p>
+    <footer><button class="share"><svg><use href="#link"/></svg>Ссылка на мой ракурс</button><a href="https://polyhaven.com/" target="_blank" rel="noopener">Материалы · Poly Haven</a></footer>
+  </dialog>
+  <div id="loading" role="status">
+    <img src="./house.svg" alt="">
+    <p class="eyebrow">Москва · 1952</p>
+    <h2>Марьина Роща</h2>
+    <progress value="0" max="1" aria-label="Загрузка улицы"></progress>
+    <p id="loading-text">Загружаем 7-й проезд…</p>
+    <noscript>Для прогулки включите JavaScript.</noscript>
+    <p id="fallback" hidden><button class="pill" id="retry">Повторить</button> <a class="pill" href="./assets/2708817.jpg">Открыть снимок</a></p>
+  </div>
+</body>
+</html>
