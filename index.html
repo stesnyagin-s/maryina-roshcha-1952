@@ -7,7 +7,7 @@
   <meta name="description" content="Пешком по старой Марьиной Роще. 5-й, 6-й и 7-й проезды в начале 1950-х. Карта, старые фотографии и сравнение с реконструкцией.">
   <title>Марьина Роща · Москва, 1952</title>
   <link rel="icon" href="./house.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-B2mPKeWY.js"></script>
+  <script type="module" crossorigin src="./assets/index-DU13M_P5.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CHVQbq_t.css">
 </head>
 <body>
@@ -228,5 +228,18 @@
     <noscript>Для прогулки включите JavaScript.</noscript>
     <p id="fallback" hidden><button class="pill" id="retry">Повторить</button> <a class="pill" href="./assets/2708817.jpg">Открыть снимок</a></p>
   </div>
+  <script>
+    // The entry module sets data-ready before DOMContentLoaded, even while
+    // the scene is loading. Keep retry available if the module never runs.
+    document.getElementById('retry').onclick = () => location.reload()
+    document.addEventListener('DOMContentLoaded', () => {
+      const world = document.getElementById('world')
+      if (world.hasAttribute('data-ready')) return
+      world.inert = true
+      document.querySelector('#loading progress').hidden = true
+      document.getElementById('loading-text').textContent = 'Не удалось загрузить игру. Проверьте соединение и нажмите «Повторить».'
+      document.getElementById('fallback').hidden = false
+    })
+  </script>
 </body>
 </html>
